@@ -208,6 +208,7 @@ platform. All security events and training data are synthetic.
 
 It is not a production-grade SIEM or a substitute for
 professional security monitoring and auditing.
+<<<<<<< HEAD
 
 ## Application Screenshots
 
@@ -225,3 +226,5 @@ professional security monitoring and auditing.
 
 ### Login Interface
 ![Login Interface](docs/login.png)
+=======
+>>>>>>> f36c5ce30385845aba36fa1ea87c1b4708aa4c5a
