@@ -1,0 +1,69 @@
+name: CyberShield AI Continuous Integration
+
+# Run automated checks on pushes and pull requests.
+on:
+  push:
+  pull_request:
+
+# Restrict workflow permissions.
+permissions:
+  contents: read
+
+jobs:
+
+  backend-tests:
+
+    name: Python Backend Tests
+
+    runs-on: ubuntu-latest
+
+    steps:
+
+      # Download the repository.
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      # Configure Python.
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+
+      # Install backend dependencies.
+      - name: Install Python dependencies
+        working-directory: backend
+        run: pip install -r requirements.txt
+
+      # Execute the automated backend tests.
+      - name: Run security and functional tests
+        working-directory: backend
+        run: python -m unittest test_app -v
+
+
+  frontend-build:
+
+    name: React Production Build
+
+    runs-on: ubuntu-latest
+
+    steps:
+
+      # Download the repository.
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      # Configure Node.js.
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+
+      # Install frontend dependencies.
+      - name: Install React dependencies
+        working-directory: frontend
+        run: npm ci
+
+      # Verify the production build.
+      - name: Build React application
+        working-directory: frontend
+        run: npm run build
